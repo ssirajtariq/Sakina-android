@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1074290836031",
+    "project_id": "sakina-android-c8b07",
+    "storage_bucket": "sakina-android-c8b07.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1074290836031:android:5e8eb16a3bf70efe886e8a",
+        "android_client_info": {
+          "package_name": "Siraj.interprise"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkDne0OVP2chN1OKyA8MHEPW9Glh9Uf9o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1074290836031:android:cff553c0bc510333886e8a",
+        "android_client_info": {
+          "package_name": "com.sakina.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkDne0OVP2chN1OKyA8MHEPW9Glh9Uf9o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
