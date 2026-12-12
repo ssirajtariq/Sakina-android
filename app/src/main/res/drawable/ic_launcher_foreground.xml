@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Calm leaf/crescent mark for Sakina -->
+    <path
+        android:fillColor="#F6F3EE"
+        android:pathData="M54,26 C40,30 31,42 31,56 C31,72 43,82 58,82 C64,82 70,80 74,76 C68,79 61,79 55,76 C44,71 38,59 40,47 C42,38 47,31 54,26 Z" />
+    <path
+        android:fillColor="#DCEBE5"
+        android:pathData="M60,40 C66,44 70,52 69,60 C68,68 63,74 56,77 C63,75 69,70 72,63 C76,53 73,43 66,37 C64,36 62,38 60,40 Z" />
+</vector>

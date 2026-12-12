@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(pairId) {
+      return signedIn() && request.auth.uid in get(/databases/$(database)/documents/pairs/$(pairId)).data.members;
+    }
+
+    // User doc: only the user themselves.
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Pairing codes: readable to signed-in users so they can join; create only by signed-in users.
+    match /codes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    // Pairs: members can read/write. A signed-in user may also read/join a waiting pair (code is the secret).
+    match /pairs/{pairId} {
+      allow create: if signedIn()
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.members.size() <= 2;
+
+      allow read: if signedIn() && (
+        request.auth.uid in resource.data.members
+        || resource.data.status == "waiting"
+      );
+
+      allow update: if signedIn() && (
+        request.auth.uid in resource.data.members
+        || (resource.data.status == "waiting"
+            && request.resource.data.members.size() <= 2
+            && request.auth.uid in request.resource.data.members)
+      );
+
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+
+      match /days/{dayId} {
+        allow read, write: if isMember(pairId);
+      }
+    }
+  }
+}
